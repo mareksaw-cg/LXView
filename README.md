@@ -1,2 +1,2 @@
-# HP-200LX
-This repoditory contains various files related to the legendary HP 200LX DOS-based palmtop
+# LXView
+This repository will host files for HP 200LX screen mirroring application. 
