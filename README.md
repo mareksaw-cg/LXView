@@ -38,9 +38,9 @@ The Windows ZIP includes a normal portable GUI executable and a console executab
 **1. Requirements**
 
 You will need at least:
-a. HP 200LX DOS palmtop (however it may work on other DOS-based devices as well)
-b. A device like PC with either Windows or Linux or an Android device
-3. USB-to-RS232 adapter (FTDI adapter was tested).
+- HP 200LX DOS palmtop (however it may work on other DOS-based devices as well)
+- A device like PC with either Windows or Linux or an Android device
+- USB-to-RS232 adapter (FTDI adapter was tested).
 
 ```text
 HP 200LX (COM1) -- HP serial cable -- USB-to-RS232 adapter -- PC/Pi
