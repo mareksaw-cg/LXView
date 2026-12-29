@@ -161,8 +161,6 @@ Nothing in this disclaimer excludes or limits any mandatory legal rights or liab
 
 ## Author and support
 
-Marek Sawistowski
-
 LXView is free to use under the [LXView Freeware License](LICENSE.txt). The Python runtime source is available for inspection; the DOS and Android components are distributed as binaries. This is source-visible freeware, not an open-source license for the LXView code. Third-party components retain their own licenses.
 
 If you find LXView useful, voluntary support is welcome: [Ko-fi](https://ko-fi.com/mareksaw).
