@@ -73,7 +73,8 @@ Do not add LXTSR to AUTOEXEC.BAT until you've verified operation manually. If mi
 1. Verify the Windows Beta 1 ZIP against the release checksum list, then extract it. Keep its license and dependency notices.
 2. Connect the adapter. Ensure Windows recognizes it; use the adapter manufacturer's appropriate driver if needed. Device Manager > Ports (COM & LPT) normally identifies the assigned COM number.
 3. Double-click `LXView.exe`. No Python installation is required.
-4. Click **Connect**, select the port and **115200** baud. Turn on Color and Stretch if preferred.
+4. Click **Connect**, select the port and explicitly choose **115200** baud (do not assume the desktop default is 115200). Turn on Color and Stretch if preferred.
+5. Choose your preferred DOS text font using **⋮ (More options) → Text font**. Select Smooth, Classic DOS, or Classic DOS Bold. See [changing the text font](USAGE.md#changing-the-text-font).
 
 Example from Command Prompt (replace COM5 with your own port):
 
@@ -129,7 +130,7 @@ Start LXView from the extracted directory:
 python3 lxview.py --port /dev/ttyUSB0 --baud 115200 --color --stretch --font classic
 ```
 
-Or run `python3 lxview.py` and select the serial port with the Connect dialog. Classic DOS or Bold is recommended for the Pi based on the author's successful Wayland test.
+Or run `python3 lxview.py` and select the serial port and **115200** baud with the Connect dialog. Click **⋮ (More options) → Text font** to change the font while the viewer is running. Classic DOS or Classic DOS Bold is recommended for the Pi based on the author's successful Wayland test. See [all font choices and offline tests](USAGE.md#changing-the-text-font).
 
 ## Android
 
@@ -139,6 +140,7 @@ Or run `python3 lxview.py` and select the serial port with the Connect dialog. C
 4. Open LXView on the tablet. You can try the offline display tests in More options before connecting anything.
 5. Connect USB OTG and the USB–RS232 adapter; grant Android permission to communicate with that adapter. Select the correct device if more than one is present and tap Connect if necessary.
 6. Start LXTSR on the HP and use Sync if needed. The Android viewer automatically uses 115200 8N1.
+7. To select a text font, tap **⋮ (More options) → Text font: [current font]** and choose Smooth, Classic DOS, or Classic DOS Bold. The Android app remembers your choice. See [changing the text font](USAGE.md#android).
 
 Minimum Android 8.0 (API 26), with USB host support. This APK is not a Play Store download. Android developer verification is rolling out separately from APK signing; availability of installation for unregistered developers may change by device and region. See the [official developer verification information](https://developer.android.com/developer-verification/). The beta APK has a valid release signature; registration of the package is a separate matter.
 
@@ -149,6 +151,10 @@ aa8173244b5b1d6ee43fb1975ee23be008125cc350225d3ab77189b72ba65e44
 ```
 
 Future official Android versions will use the same signing certificate.
+
+## Display options and offline tests
+
+All three viewers provide a font selector and offline text, CP437 character chart and graphics tests under **⋮ (More options)**. Disconnect before starting an offline test. If fullscreen hides the toolbar, escape it first (Esc or double-click on desktop; Back or double-tap on Android). See the [complete viewer controls and font guide](USAGE.md).
 
 ## Stop mirroring
 
