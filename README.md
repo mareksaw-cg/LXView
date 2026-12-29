@@ -9,6 +9,12 @@ LXView combines a small DOS resident screen transmitter with desktop and Android
 > [!WARNING]
 > **LXView is experimental beta software. Use it at your own risk.** The DOS utilities access hardware directly and run code in a timer interrupt handler. Save your work and back up important data before installing or using LXView. Read the [disclaimer](#disclaimer) before proceeding.
 
+<p align="center">
+  <img src="images/lxview-hardware-setup.jpeg" alt="Real HP 200LX and Android tablet displaying the same DOS screen" width="520">
+</p>
+
+<p align="center"><em>LXView in action: the real HP 200LX (2 MB RAM) and a Samsung Galaxy Tab A9, mirroring the DOS screen at 115,200 baud via a wired serial connection.</em></p>
+
 ## Features
 
 - Live 80×25 DOS text and supported CGA graphics mirroring (320×200 and 640×200).
@@ -99,6 +105,26 @@ Re-enabling COM1 with a utility such as LXPro has been observed to restore mirro
 
 Install LXTSR from a normal DOS prompt first, as described above. Make sure that no System Manager application is actively using COM1 for another purpose. If mirroring remains unreliable, return to DOS and check the connection there. The recommended operating environment for LXView remains ordinary DOS.
 
+## Screenshots
+
+Actual screen captures from the HP 200LX mirrored with LXView on Android. Click any image to view it at full resolution.
+
+| DOS text mode — colors | Android viewer |
+| --- | --- |
+| [![VDE editing AUTOEXEC.BAT in color](images/vde-autoexec.webp)](images/vde-autoexec.webp) | [![Volkov Commander in the Android viewer](images/android-volkov-commander.webp)](images/android-volkov-commander.webp) |
+| VDE editor — editing AUTOEXEC.BAT with logical DOS colors enabled. | Volkov Commander — DOS text mode, with viewer controls visible. |
+| **Fullscreen mirroring** | **CGA graphics** |
+| [![Volkov Commander in fullscreen mode](images/fullscreen-volkov-commander.webp)](images/fullscreen-volkov-commander.webp) | [![Psion Chess](images/psion-chess.webp)](images/psion-chess.webp) |
+| Volkov Commander — fullscreen DOS text mode. | Psion Chess — monochrome CGA graphics. |
+| **Native HP System Manager** | **Lotus 1-2-3** |
+| [![HP System Manager More Applications screen](images/system-manager-applications.webp)](images/system-manager-applications.webp) | [![Lotus 1-2-3 spreadsheet](images/lotus-123.webp)](images/lotus-123.webp) |
+| HP System Manager — More Applications screen. | Lotus 1-2-3 — spreadsheet on the HP 200LX. |
+| **LXPro** | **DOS startup** |
+| [![LXPro serial port and system status display](images/lxpro-system-status.webp)](images/lxpro-system-status.webp) | [![DOS startup screen in the Android viewer](images/android-dos-startup.webp)](images/android-dos-startup.webp) |
+| LXPro — COM1 and system status panel. | DOS startup screen and LXTSR initialization. |
+
+The System Manager screens demonstrate that mirroring can also work with native HP applications; see the compatibility notes above for the COM1 limitation. The applications shown are demonstrations and are not distributed as part of LXView.
+
 ## Documentation
 
 - [Installation on all platforms](docs/INSTALLATION.md)
@@ -134,6 +160,8 @@ To the maximum extent permitted by applicable law, in no event shall the author,
 Nothing in this disclaimer excludes or limits any mandatory legal rights or liabilities that cannot lawfully be excluded or limited. See also the [LXView Freeware License](LICENSE.txt). Third-party utilities and components remain subject to their own terms and licenses.
 
 ## Author and support
+
+Marek Sawistowski
 
 LXView is free to use under the [LXView Freeware License](LICENSE.txt). The Python runtime source is available for inspection; the DOS and Android components are distributed as binaries. This is source-visible freeware, not an open-source license for the LXView code. Third-party components retain their own licenses.
 
