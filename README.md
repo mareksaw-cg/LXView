@@ -6,6 +6,9 @@ LXView combines a small DOS resident screen transmitter with desktop and Android
 
 [Download Beta 1](https://github.com/mareksaw-cg/LXView/releases/tag/beta-1) · [Getting started](docs/INSTALLATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [What's new](CHANGELOG.md)
 
+> [!WARNING]
+> **LXView is experimental beta software. Use it at your own risk.** The DOS utilities access hardware directly and run code in a timer interrupt handler. Save your work and back up important data before installing or using LXView. Read the [disclaimer](#disclaimer) before proceeding.
+
 ## Features
 
 - Live 80×25 DOS text and supported CGA graphics mirroring (320×200 and 640×200).
@@ -37,19 +40,22 @@ The Windows ZIP includes a normal portable GUI executable and a console executab
 
 **1. Requirements**
 
-You will need at least:
-- HP 200LX DOS palmtop (however it may work on other DOS-based devices as well)
-- A device like PC with either Windows or Linux or an Android device
-- USB-to-RS232 adapter (FTDI adapter was tested).
+You will need:
+
+- An HP 200LX DOS palmtop with a working COM1 serial port. LXView may also work on other IBM PC-compatible DOS devices, but compatibility with those devices has not yet been verified.
+- A Windows PC, a Linux computer (including a Raspberry Pi), or an Android device with USB host/OTG support.
+- An HP 200LX serial cable (or equivalent cable with the correct wiring).
+- A USB-to-RS-232 adapter compatible with the host device and capable of 115,200 baud. An FTDI FT232-based adapter has been successfully tested.
+- For Android, a suitable USB OTG adapter or cable, if required.
 
 ```text
 HP 200LX (COM1) -- HP serial cable -- USB-to-RS232 adapter -- PC/Pi
                                                    \-- USB-C OTG -- Android
 ```
 
-It is recommended to additionally install LXPro (https://www.ledudu.com/HPLX/lxpro.zip) as it enables easy activation of COM1 port.
+Installing [LXPro](https://www.ledudu.com/HPLX/lxpro.zip) is also recommended, as it provides a convenient way to re-enable COM1, particularly when using the HP System Manager. LXPro is a separate, third-party utility.
 
-Connect **one viewer at a time**. Use a genuine RS-232 adapter with the appropriate cable/handshake wiring, not a TTL/GPIO serial adapter. A USB–RS-232 adapter based on FTDI FT232 has been tested.
+Connect **one viewer at a time**. Use a genuine RS-232 adapter with the appropriate cable/handshake wiring, not a TTL/GPIO serial adapter. Keep COM1 enabled and available for LXView; close other serial communication programs before starting mirroring.
 
 **2. On the HP**
 
@@ -83,6 +89,16 @@ Use the correct serial port. The viewer's explicit baud option should be 115200 
 
 At the HP's DOS prompt change to the destination directory and run `LXRECV`. When the viewer displays **Send file**, choose the file and confirm its DOS filename. Existing destination files are not intentionally overwritten. See [file transfer](docs/FILE-TRANSFER.md) before sending valuable files.
 
+## Mirroring HP System Manager and built-in applications
+
+LXView was primarily developed for DOS applications, but mirroring the HP 200LX's native System Manager and some built-in System Manager applications is also possible. Several such applications have been successfully mirrored during testing. Compatibility with every System Manager application, display mode or operating state has not been established.
+
+**Important:** System Manager may disable the COM1 serial port, for example when it takes control of the palmtop. When this happens, screen mirroring stops and the viewer may continue to show the last received image even though the serial cable is still connected.
+
+Re-enabling COM1 with a utility such as LXPro has been observed to restore mirroring while LXTSR remains resident. If the displayed image does not update correctly after COM1 has been re-enabled, use the viewer's **Sync** button to request a fresh screen snapshot.
+
+Install LXTSR from a normal DOS prompt first, as described above. Make sure that no System Manager application is actively using COM1 for another purpose. If mirroring remains unreliable, return to DOS and check the connection there. The recommended operating environment for LXView remains ordinary DOS.
+
 ## Documentation
 
 - [Installation on all platforms](docs/INSTALLATION.md)
@@ -97,9 +113,25 @@ At the HP's DOS prompt change to the destination directory and run `LXRECV`. Whe
 
 The author has tested the viewers on Windows, Raspberry Pi Zero 2 W and Samsung Galaxy Tab A9 using the HP 200LX. Testing has included the new bitmap fonts, which improved responsiveness and eliminated observed text artifacts in the Raspberry Pi Wayland test. These are observations on those devices, not guarantees for every hardware/software combination.
 
-The project focuses on ordinary DOS text and supported CGA graphics, not native HP System Manager or arbitrary display modes. It does not provide remote keyboard input or wireless screen sharing. Use a normal DOS prompt and save your work before testing unusual applications or experimental DOS timing options.
+The project focuses on ordinary DOS text and supported CGA graphics. Native HP System Manager and some of its applications may also be mirrored, subject to the limitations described in [Mirroring HP System Manager and built-in applications](#mirroring-hp-system-manager-and-built-in-applications). Other display modes are not guaranteed. LXView does not provide remote keyboard input or wireless screen sharing. Save your work before testing unusual applications or experimental DOS timing options.
+
+LXTSR and LXRECV use largely standard IBM PC-compatible hardware interfaces, so LXView may work on other DOS-based computers with compatible video hardware, a suitable serial port and normal BIOS timer behavior. These combinations have not been verified. Feedback and test results from users of other DOS systems are welcome.
 
 Please report reproducible bugs with the operating system, device, adapter, LXTSR/LXView versions, baud rate and a diagnostic report. Do not post private file contents or sensitive data from a mirrored screen.
+
+## Disclaimer
+
+**LXView is experimental beta software and is provided for use entirely at the user's own risk.**
+
+The software, documentation and associated utilities are provided **"AS IS" and "AS AVAILABLE", without warranty of any kind**, whether express, implied or statutory, including but not limited to warranties of merchantability, fitness for a particular purpose, satisfactory quality, accuracy, reliability, compatibility and non-infringement. The author does not warrant that the software will be error-free, uninterrupted, secure, or suitable for any particular device, operating system, application or purpose.
+
+LXView's DOS components are resident or low-level software that directly access display memory, serial hardware and interrupt mechanisms. Their operation may interfere with other applications, device drivers or system functions. Incompatible hardware, software, configurations or defects may cause incorrect display output, communication failures, data corruption or loss, application or system instability, hangs, unexpected resets, or other unintended consequences.
+
+**Always back up important files and save all open work before using LXView.** Do not rely on the software for safety-critical, mission-critical or other applications in which a failure could have serious consequences. Users are responsible for ensuring that their hardware connections and software configuration are appropriate, and for verifying the integrity of transferred files.
+
+To the maximum extent permitted by applicable law, in no event shall the author, contributors or distributors be liable for any direct, indirect, incidental, special, consequential or other damages or losses arising out of or in connection with the installation, use, inability to use, malfunction or distribution of LXView, whether based on contract, tort (including negligence) or otherwise, even if advised of the possibility of such damages. This includes, without limitation, loss or corruption of data, loss of revenue or profits, business interruption, and damage to hardware or software.
+
+Nothing in this disclaimer excludes or limits any mandatory legal rights or liabilities that cannot lawfully be excluded or limited. See also the [LXView Freeware License](LICENSE.txt). Third-party utilities and components remain subject to their own terms and licenses.
 
 ## Author and support
 
