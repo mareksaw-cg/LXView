@@ -5,7 +5,7 @@
 - HP 200LX with working DOS and serial port (COM1).
 - HP 200LX serial cable with the appropriate connector and wiring.
 - A suitable USB-to-RS232 adapter (FTDI FT232 tested), or actual compatible PC RS-232 port.
-- Windows x64 PC, Linux computer/Raspberry Pi with Python 3/Tkinter/PySerial, or Android 8.0+ USB-host device (Samsung Galaxy Tab A9 tested).
+- Windows 10/11 x64 PC, Linux computer/Raspberry Pi with Python 3/Tkinter/PySerial, or Android 8.0+ USB-host device (Samsung Galaxy Tab A9 tested).
 - For Android, a USB-C OTG/USB-host adapter appropriate for your device.
 
 Use RS-232 signal levels; **do not use a 3.3V or 5V TTL UART, or wire directly to Raspberry Pi GPIO.** This project does not define a new cable pinout. Use your known-working HP serial cable and compatible adapter. Depending on the serial cable/adapter, the connection may require the appropriate connector or null-modem wiring; do not assume every DB9 cable is wired identically.
@@ -68,7 +68,9 @@ If native System Manager disables COM1, see [restoring COM1 with LXPro](TROUBLES
 
 Do not add LXTSR to AUTOEXEC.BAT until you've verified operation manually. If mirroring interferes with another program, `LXTSR /OFF` disables screen service and restores the former UART settings. Use `LXTSR /ON` to resume.
 
-## Windows x64
+## Windows 10/11 x64
+
+The standalone executables use the Windows 10/11 system Universal CRT. Earlier Windows versions are not supported by this package; no separate Python installation is required.
 
 1. Verify the Windows Beta 1 ZIP against the release checksum list, then extract it. Keep its license and dependency notices.
 2. Connect the adapter. Ensure Windows recognizes it; use the adapter manufacturer's appropriate driver if needed. Device Manager > Ports (COM & LPT) normally identifies the assigned COM number.
