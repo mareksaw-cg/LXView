@@ -1,0 +1,17 @@
+# Never stage development secrets or private build material.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+keystore.properties
+local.properties
+.env
+.env.*
+__pycache__/
+*.pyc
+.idea/
+.gradle/
+build/
+dist/
+.windows-build-venv/
