@@ -29,6 +29,14 @@ LXView combines a small DOS resident screen transmitter with desktop and Android
 
 *Original LXView bitmap font comparison, rendered from sample characters. Illustrative preview, not a live directory listing.*
 
+### Changing the text font
+
+The Windows, Python and Android viewers all offer three text fonts: Smooth, Classic DOS and Classic DOS Bold. To change the font, leave fullscreen if necessary, open **⋮ (More options) → Text font**, and select your preferred style. Android remembers the choice; on Windows and Linux/Raspberry Pi you can use `--font smooth`, `--font classic` or `--font bold` to select the initial font.
+
+To compare fonts without connecting the HP, disconnect the serial port and select **⋮ → CP437 font chart**. Classic DOS or Classic DOS Bold is recommended for Raspberry Pi based on the author's performance and Wayland tests.
+
+See [changing the text font](docs/USAGE.md#changing-the-text-font) for detailed instructions on each platform.
+
 ## Downloads — Beta 1
 
 Download the ZIP for the HP **and** the viewer for your computer or tablet from the [release page](https://github.com/mareksaw-cg/LXView/releases/tag/beta-1).
