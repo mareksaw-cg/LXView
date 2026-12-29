@@ -1,0 +1,38 @@
+LXView FREEWARE LICENSE
+Copyright (c) 2026 Marek Sawistowski. All rights reserved.
+
+Permission is granted, free of charge and on a non-exclusive basis,
+to download, install, run, and make personal backup copies of the
+officially distributed LXView DOS utilities, Windows and Android
+executables, Python viewer runtime files, and associated documentation
+for lawful use.
+
+The Python runtime files are provided in readable source form for
+inspection and use with a Python interpreter. Providing source code
+does not by itself grant an open-source license.
+
+Except as expressly permitted by this license or mandatory applicable
+law, you may not modify, create derivative versions of, redistribute,
+repackage, republish, sublicense or sell copies of LXView or its
+project files without prior written permission from the copyright
+holder. You are welcome to share links to the official downloads.
+Rights provided by the hosting platform's applicable terms (including
+ordinary viewing and forking on GitHub) are not restricted by this
+license. Public forks do not otherwise grant additional permissions
+to modify or redistribute LXView outside those terms.
+
+Third-party software included in or used by LXView remains governed
+by its own licenses and notices, which are supplied separately; this
+license does not limit rights granted by those licenses.
+
+LXView is provided AS IS, without warranties of any kind, express or
+implied, including merchantability, fitness for a particular purpose,
+and non-infringement. To the maximum extent permitted by applicable
+law, the copyright holder is not liable for loss, damage, interruption,
+or loss of data arising from use of the software. Nothing in this
+license excludes rights or liabilities that cannot lawfully be
+excluded. Beta versions may contain errors; back up your files and
+save your work before use.
+
+For permissions or questions: msawistowski@outlook.com
+Official project: https://github.com/mareksaw-cg/LXView

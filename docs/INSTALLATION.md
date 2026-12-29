@@ -1,0 +1,123 @@
+# Installation and connection
+
+## Requirements
+
+- HP 200LX with working DOS and serial port (COM1).
+- HP 200LX serial cable with the appropriate connector and wiring.
+- A suitable USB-to-RS232 adapter (FTDI FT232 tested), or actual compatible PC RS-232 port.
+- Windows x64 PC, Linux computer/Raspberry Pi with Python 3/Tkinter/PySerial, or Android 8.0+ USB-host device (Samsung Galaxy Tab A9 tested).
+- For Android, a USB-C OTG/USB-host adapter appropriate for your device.
+
+Use RS-232 signal levels; **do not use a 3.3V or 5V TTL UART, or wire directly to Raspberry Pi GPIO.** This project does not define a new cable pinout. Use your known-working HP serial cable and compatible adapter. Depending on the serial cable/adapter, the connection may require the appropriate connector or null-modem wiring; do not assume every DB9 cable is wired identically.
+
+```text
+[HP 200LX COM1] === [HP serial cable] === [USB/RS232] === [PC or Pi]
+
+[HP 200LX COM1] === [HP serial cable] === [USB/RS232]
+                                                   |
+                                              [USB OTG]
+                                                   |
+                                            [Android tablet]
+```
+
+Only one receiver may use the serial port at once. Close other terminal and file-transfer programs first.
+
+## HP 200LX
+
+1. Download and extract the DOS ZIP on your modern computer.
+2. Transfer `LXTSR.COM`, `LXRECV.COM`, `LXBENCH.COM` and optionally `CGADEMO.COM` to the HP using your existing working file-transfer method. Choose a directory such as `C:\LX`. The two LXTEST files are small test inputs; leave them on your sending computer for the first transfer test.
+3. If an earlier LXTSR is resident, save work, run its `LXTSR /OFF`, and do a normal DOS reboot before installing the new binary. /OFF alone does not remove its timer hook.
+4. Save any open files and exit to a normal DOS prompt, outside System Manager. Run:
+
+   ```dos
+   SERCTL /W
+   C:
+   CD \LX
+   LXTSR
+   LXTSR /STATUS
+   ```
+
+   Use the actual drive/directory chosen above. On this release status should report v0.5.4, TX392, compressed graphics and INT 1Ch (default).
+5. Start your viewer at 115200 baud. If no picture appears, click Sync or run `LXTSR /SYNC`.
+
+Do not add LXTSR to AUTOEXEC.BAT until you've verified operation manually. If mirroring interferes with another program, `LXTSR /OFF` disables screen service and restores the former UART settings. Use `LXTSR /ON` to resume.
+
+## Windows x64
+
+1. Extract the Windows Beta 1 ZIP. Keep its license and dependency notices.
+2. Connect the adapter. Ensure Windows recognizes it; use the adapter manufacturer's appropriate driver if needed. Device Manager > Ports (COM & LPT) normally identifies the assigned COM number.
+3. Double-click `LXView.exe`. No Python installation is required.
+4. Click **Connect**, select the port and **115200** baud. Turn on Color and Stretch if preferred.
+
+Example from Command Prompt (replace COM5 with your own port):
+
+```bat
+LXView.exe --port COM5 --baud 115200 --color --stretch --font classic
+```
+
+The normal executable is windowed. To list ports or see the complete command-line help in a terminal:
+
+```bat
+LXView-console.exe --list
+LXView-console.exe --help
+LXView-console.exe --self-test
+```
+
+The console executable also supports continuous performance output with `--profile`. The two versions use the same viewer; do not connect both to the same COM port.
+
+The build is not Windows Authenticode-signed. Windows may present an unknown-publisher/reputation warning. Verify the SHA-256 from the release before use; do not disable system security features. If in doubt, contact the author.
+
+## Linux / Raspberry Pi OS
+
+Extract the Python ZIP, keeping `lxview.py`, `lxtransfer.py` and `lxfonts.py` together.
+
+On Raspberry Pi OS and Debian-based Linux:
+
+```bash
+sudo apt update
+sudo apt install python3-tk python3-serial
+```
+
+Use your distribution's equivalent packages elsewhere. No new runtime dependency was introduced for the bitmap fonts.
+
+Insert the USB–RS232 adapter. List serial ports:
+
+```bash
+python3 lxview.py --list
+ls -l /dev/serial/by-id/
+```
+
+FTDI commonly appears as `/dev/ttyUSB0`; other adapters may use different device names. A suitable stable identifier from /dev/serial/by-id can also be used. If access is denied, check the device's group before making permission changes. On Raspberry Pi OS/Debian the group is usually dialout:
+
+```bash
+ls -l /dev/ttyUSB0
+groups
+sudo usermod -aG dialout "$USER"
+```
+
+Log out and back in after adding your user to the correct group. Do not run LXView itself as root just to bypass port permissions.
+
+Start LXView from the extracted directory:
+
+```bash
+python3 lxview.py --port /dev/ttyUSB0 --baud 115200 --color --stretch --font classic
+```
+
+Or run `python3 lxview.py` and select the serial port with the Connect dialog. Classic DOS or Bold is recommended for the Pi based on the author's successful Wayland test.
+
+## Android
+
+1. Download the Android Beta 1 ZIP and extract `LXView-Android-v0.3.6-release.apk`.
+2. Verify that it is the official APK from this project. The Android installer might ask to permit installation from the file manager used. Grant only the necessary permission and disable it again if you prefer.
+3. If the debug version of LXView is already installed, its different signing certificate may prevent an update. Save any settings you need, uninstall that debug app, and install the release APK. This resets its stored settings.
+4. Open LXView on the tablet. You can try the offline display tests in More options before connecting anything.
+5. Connect USB OTG and the USB–RS232 adapter; grant Android permission to communicate with that adapter. Select the correct device if more than one is present and tap Connect if necessary.
+6. Start LXTSR on the HP and use Sync if needed. The Android viewer automatically uses 115200 8N1.
+
+Minimum Android 8.0 (API 26), with USB host support. This APK is not a Play Store download. Android developer verification is rolling out separately from APK signing; availability of installation for unregistered developers may change by device and region. See the [official developer verification information](https://developer.android.com/developer-verification/). The beta APK has a valid release signature; registration of the package is a separate matter.
+
+Keep the APK and verify its SHA-256 against the release. Future official Android versions will use the same signing certificate.
+
+## Stop mirroring
+
+Disconnect in the viewer or close it. On the HP run `LXTSR /OFF` if you no longer need mirroring. Save your work before a normal reboot to remove the resident software.

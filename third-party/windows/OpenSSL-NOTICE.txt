@@ -1,0 +1,4 @@
+OpenSSL 3.0.13 (bundled libcrypto-3.dll)
+Copyright The OpenSSL Project Authors and contributors.
+Licensed under Apache License, Version 2.0. See OpenSSL-Apache-2.0.txt.
+Upstream license: https://www.openssl.org/source/license.html

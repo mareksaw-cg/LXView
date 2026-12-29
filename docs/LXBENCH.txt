@@ -1,0 +1,90 @@
+LXBENCH v0.1 - HP 200LX / DOS CPU and LXTSR overhead benchmark
+==============================================================
+
+Copy LXBENCH.COM to the HP 200LX. Run from the DOS prompt, not
+inside System Manager. No installation or other dependencies.
+This standalone program does not change LXTSR or COM1 settings.
+It does not remain resident.
+
+Commands
+--------
+LXBENCH       Fixed CPU workload, static screen (same as /C).
+LXBENCH /T    Same CPU workload, plus 64 complete text screen
+              writes alternating letters A and B. Use normal
+              80-column CGA text mode (MODE CO80 if necessary).
+
+Both runs start with a five-second settling period, which is NOT
+included in the reported time. The static screen may look idle
+while the CPU is working hard. Let the test finish. The /T test
+temporarily fills the visible text page and restores its previous
+contents before reporting results. Normal DOS output then follows.
+Avoid typing during the benchmark.
+
+The CPU work is 64 x 65536 repeats of a fixed register-arithmetic
+loop (4,194,304 iterations). Each run should give work checksum
+12619. The /T test performs the same arithmetic, but includes the
+cost of updating the screen; compare /T with /T, not /C with /T.
+
+Suggested test sequence
+-----------------------
+Keep the viewer connected, using 115200 baud. Use the same DOS
+screen mode, machine speed and power configuration throughout.
+
+    LXTSR /OFF
+    LXBENCH
+    LXBENCH /T
+
+Record BIOS ticks for both tests.
+
+    LXTSR /ON
+    LXTSR /TX224
+    LXBENCH
+    LXBENCH /T
+
+Record both results again. Repeat every condition 2-3 times; use
+the median. To compare a smaller TX budget, repeat /T with TX112
+or TX168. /OFF disables mirroring but leaves the TSR resident.
+A clean reboot without loading LXTSR is an optional additional
+control; keep all other settings identical.
+
+                         LXTSR OFF       LXTSR ON (TX224)
+Static screen ticks:     __________      __________
+Changing screen ticks:   __________      __________
+
+Slowdown (%) = (ON ticks / OFF ticks - 1) * 100
+Estimated overhead fraction of ON elapsed time (%) =
+    (1 - OFF ticks / ON ticks) * 100
+
+Example: OFF 200 ticks, ON 220 ticks: 10% longer execution time,
+about 9.1% of the ON elapsed time attributable to added overhead.
+
+Timing
+------
+Uses the standard BIOS daily tick counter at 0040:006C, read
+atomically. Each tick is about 54.93 ms. Seconds are approximate
+and displayed to hundredths; ticks are the primary measurement.
+The timed workload has no DOS or BIOS calls. Only the short
+clock reads mask interrupts; the benchmark does not deliberately
+disable interrupts for the CPU or VRAM workload.
+
+LXTSR's interrupt handler may delay BIOS timer servicing, and long
+interrupt masking could lead to lost ticks. Use a PC/phone stopwatch
+as a cross-check, especially when testing experimental TX budgets.
+The program is not a calibrated cycle counter. /T stresses text
+mirroring but is not a measurement of graphics-mode performance
+or a guarantee that a higher TX budget is safe.
+
+Build and tests
+---------------
+GNU binutils, on a machine with x86 assembler/linker support:
+
+    as --32 -o LXBENCH.o LXBENCH.s
+    ld -m elf_i386 -Ttext 0x100 --oformat binary -o LXBENCH.COM LXBENCH.o
+    python3 test_lxbench_binary.py
+
+The source uses only 8086 instructions. The binary was assembled
+and instruction-level tested (including screen restoration, timer
+rollover, formatting, argument checks and a full 65536-iteration
+inner loop). Test timing is synthetic, not a real HP speed test.
+The production workload's expected checksum was calculated
+independently. First real-device execution remains to be tested.
