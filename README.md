@@ -23,7 +23,9 @@ LXView combines a small DOS resident screen transmitter with desktop and Android
 - Fullscreen, logical CGA colors or LCD-like shades, Fit/Stretch and three text font choices.
 - Send one file at a time from the viewer to the HP 200LX, with progress and integrity checks.
 - Offline display tests, diagnostics and optional performance profiling.
-- Standalone Windows x64 applications, native Android application, and Python viewer for Linux/Raspberry Pi.
+- Standalone Windows 10/11 x64 applications, native Android application, and Python viewer for Linux/Raspberry Pi. The standalone Windows package targets Windows 10/11 (x64) and uses
+  the Universal CRT supplied by Windows itself. No separate Python
+  installation is needed.
 
 ![Classic DOS regular and bold bitmap font comparison](images/font-comparison.png)
 
@@ -44,7 +46,7 @@ Download the ZIP for the HP **and** the viewer for your computer or tablet from 
 | Platform | Version | Download |
 | --- | --- | --- |
 | HP 200LX / DOS | LXTSR 0.5.4, LXRECV 0.2.3, LXBENCH 0.1 | [LXView-DOS-Beta1.zip](https://github.com/mareksaw-cg/LXView/releases/download/beta-1/LXView-DOS-Beta1.zip) |
-| Windows x64 | LXView 0.5.8 | [LXView-Windows-v0.5.8-x64-Beta1.zip](https://github.com/mareksaw-cg/LXView/releases/download/beta-1/LXView-Windows-v0.5.8-x64-Beta1.zip) |
+| Windows 10/11 x64 | LXView 0.5.8 | [LXView-Windows-v0.5.8-x64-Beta1.zip](https://github.com/mareksaw-cg/LXView/releases/download/beta-1/LXView-Windows-v0.5.8-x64-Beta1.zip) |
 | Android 8.0+ (USB host) | LXView 0.3.6 | [LXView-Android-v0.3.6-Beta1.zip](https://github.com/mareksaw-cg/LXView/releases/download/beta-1/LXView-Android-v0.3.6-Beta1.zip) |
 | Linux / Raspberry Pi | LXView Python 0.5.8 | [LXView-Python-v0.5.8-Beta1.zip](https://github.com/mareksaw-cg/LXView/releases/download/beta-1/LXView-Python-v0.5.8-Beta1.zip) |
 
