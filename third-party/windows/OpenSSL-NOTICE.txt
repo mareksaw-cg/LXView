@@ -1,4 +1,10 @@
-OpenSSL 3.0.13 (bundled libcrypto-3.dll)
-Copyright The OpenSSL Project Authors and contributors.
-Licensed under Apache License, Version 2.0. See OpenSSL-Apache-2.0.txt.
-Upstream license: https://www.openssl.org/source/license.html
+OpenSSL 3.0.13 (libcrypto-3.dll)
+Copyright (c) 1998-2024 The OpenSSL Project
+Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+
+Licensed under Apache License, Version 2.0; see OpenSSL-Apache-2.0.txt.
+The copyright lines are from the upstream 3.0.13 README; the upstream
+AUTHORS.md is supplied alongside this notice. This attribution file was
+assembled for LXView; it is not an upstream NOTICE file.
+
+https://github.com/openssl/openssl/tree/openssl-3.0.13

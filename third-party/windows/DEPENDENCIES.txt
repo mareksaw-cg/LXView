@@ -1,0 +1,204 @@
+LXView Windows 0.5.8 Beta 1 (Windows 10/11 x64)
+Dependency and license review — 2026-12-29
+
+Scope: both original Windows binaries supplied by the author and the
+repackaged candidates. No LXView application source changes. Earlier
+native build and GUI usage were confirmed for the original executables;
+the repackaged candidates need native confirmation before publication.
+
+Component                           Version / source
+--------------------------------------------------------------
+CPython                              3.11.9 (official Windows x64)
+PyInstaller                          6.22.3 (bootloader; original build report)
+pySerial                             3.5 (original dependency report)
+Tcl / Tk                             8.6.12 (CPython tcltk-8.6.12.1 build)
+libcrypto (OpenSSL)                  3.0.13
+libffi                               3.4.4
+bzip2                                1.0.8
+XZ Utils liblzma                     5.2.5 (_lzma.pyd, statically linked)
+libmpdec                             2.5.1 (_decimal.pyd)
+zlib                                 1.3.1 (CPython build)
+Unicode database                     14.0.0 (CPython 3.11)
+Microsoft VCRUNTIME140.dll           14.38.33126.1
+Universal CRT / API-set DLLs         Removed; provided by Windows 10/11
+
+Official CPython distribution (downloaded for comparison):
+https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip
+The following native files are byte-identical in both final EXEs and
+that official archive (case-insensitive Windows filenames). SHA-256:
+VCRUNTIME140.dll: 4d292623516f65c80482081e62d5dadb759dc16e851de5db24c3cbb57b87db83   MATCH
+_bz2.pyd: 00b8ca9a338d2b47285c9e56d6d893db2a999b47216756f18439997fb80a56e3   MATCH
+_ctypes.pyd: c148292328f0aab7863af82f54f613961e7cb95b7215f7a81cafaf45bd4c42b7   MATCH
+_decimal.pyd: 980a63f2b39cf16910f44384398e25f24482346a482addb00de42555b17d4278   MATCH
+_hashlib.pyd: 87dd0c858620287454fd6d31d52b6a48eddbb2a08e09e8b2d9fdb0b92200d766   MATCH
+_lzma.pyd: f5e01b516c2c23035f7703e23569dec26c5616c05a929b2580ae474a5c6722c5   MATCH
+_socket.pyd: a19e3c7c03ef1b5625790b1c9c42594909311ab6df540fbf43c6aa93300ab166   MATCH
+libcrypto-3.dll: 05fe080eab7fc535c51e10c1bd76a2f3e6217f9c91a25034774588881c3f99de   MATCH
+libffi-8.dll: eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a   MATCH
+python311.dll: 0817a2a657a24c0d5fbb60df56960f42fc66b3039d522ec952dab83e2d869364   MATCH
+select.pyd: bae0974390945520eb99ab32486c6a964691f8f4a028ac408d98fa8fb0db7d90   MATCH
+unicodedata.pyd: 37c68617fa02a2cadced17ef724e2d450ef12a8a37215da789a4679fde1c5c02   MATCH
+
+CPython Windows build version definitions:
+https://github.com/python/cpython/blob/v3.11.9/PCbuild/get_externals.bat
+https://github.com/python/cpython/blob/v3.11.9/PCbuild/python.props
+https://github.com/python/cpython/blob/v3.11.9/PCbuild/liblzma.vcxproj
+https://github.com/python/cpython/blob/v3.11.9/Modules/_decimal/libmpdec/mpdecimal.h
+The bundled _decimal.pyd contained version 2.5.1, and libcrypto-3.dll
+contained OpenSSL 3.0.13. The _lzma.pyd, _decimal.pyd, _bz2.pyd, libffi
+and OpenSSL binaries match the official Python package. Build definitions
+identify linked XZ Utils 5.2.5, bzip2 1.0.8, libffi 3.4.4 and zlib 1.3.1.
+The XZ COPYING file identifies liblzma as public-domain code, not the
+GPL command-line scripts. CPython links liblzma, not those programs.
+
+Tcl/Tk: all six PE sections (.text, .rdata, .data, .pdata, .rsrc, .reloc)
+in each Tcl and Tk DLL match the CPython binary dependency tag below;
+the complete files differ in their signed PE representation. This is a
+section comparison, not a signature validation. The bundled Tk license
+matches the binary dependency tag exactly. Tcl and Tk source licenses
+match their corresponding upstream 8.6.12 source license files exactly.
+https://github.com/python/cpython-bin-deps/tree/tcltk-8.6.12.1/amd64
+https://github.com/python/cpython-source-deps/tree/tcl-core-8.6.12.1
+https://github.com/python/cpython-source-deps/tree/tk-8.6.12.1
+https://github.com/tcltk/tcl/tree/core-8-6-12
+https://github.com/tcltk/tk/tree/core-8-6-12
+
+Version-specific notice sources:
+https://github.com/python/cpython/blob/v3.11.9/Doc/license.rst
+https://github.com/python/cpython/blob/v3.11.9/Modules/_decimal/libmpdec/mpdecimal.h
+https://github.com/python/cpython-source-deps/blob/xz-5.2.5/COPYING
+https://github.com/python/cpython-source-deps/blob/zlib-1.3.1/LICENSE
+https://github.com/python/cpython-source-deps/blob/bzip2-1.0.8/LICENSE
+https://github.com/libffi/libffi/blob/v3.4.4/LICENSE
+https://github.com/openssl/openssl/tree/openssl-3.0.13
+https://github.com/pyserial/pyserial/blob/v3.5/LICENSE.txt
+https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt
+https://www.unicode.org/Public/14.0.0/ucd/ReadMe.txt
+https://www.unicode.org/license.txt (current terms, supplemental; not a
+version-14 historical text)
+The Python-LICENSE.txt file is identical to the official embed ZIP's
+LICENSE.txt; the complete 3.11.9 Doc/license.rst supplies additional
+incorporated-software notices. The OpenSSL exact license matches the
+CPython openssl-3.0.13 source-dependency tag as well as upstream.
+
+Microsoft: the Visual C++ runtime retained in both executables is the
+same 14.38.33126.1 DLL distributed by CPython. See Microsoft-runtime-NOTICE.txt
+and the additional Windows terms in Python-LICENSE.txt. The source of
+the original UCRT/API-set copies was not independently established;
+they have been omitted rather than claiming redistribution rights.
+https://learn.microsoft.com/cpp/windows/universal-crt-deployment
+
+Packaging verification:
+LXView.exe
+  original SHA256: 6216d1457009271456335da80a158e02575b75fa0c6042b623d71db6395f18e8
+  candidate SHA256: dceedecf9d460a6b0e2945c2f1940f4bbc98806376280777fe4f0cb8f3269d64
+  original size: 11,235,025
+  candidate size: 10,398,258
+  removed: 40 UCRT/API-set DLLs; retained: 950 archive entries (stored payloads byte-identical)
+  PE checksum verified; original unsigned bootloader unchanged except PE checksum.
+  Removed names:
+    api-ms-win-core-console-l1-1-0.dll
+    api-ms-win-core-datetime-l1-1-0.dll
+    api-ms-win-core-debug-l1-1-0.dll
+    api-ms-win-core-errorhandling-l1-1-0.dll
+    api-ms-win-core-fibers-l1-1-0.dll
+    api-ms-win-core-file-l1-1-0.dll
+    api-ms-win-core-file-l1-2-0.dll
+    api-ms-win-core-file-l2-1-0.dll
+    api-ms-win-core-handle-l1-1-0.dll
+    api-ms-win-core-heap-l1-1-0.dll
+    api-ms-win-core-interlocked-l1-1-0.dll
+    api-ms-win-core-libraryloader-l1-1-0.dll
+    api-ms-win-core-localization-l1-2-0.dll
+    api-ms-win-core-memory-l1-1-0.dll
+    api-ms-win-core-namedpipe-l1-1-0.dll
+    api-ms-win-core-processenvironment-l1-1-0.dll
+    api-ms-win-core-processthreads-l1-1-0.dll
+    api-ms-win-core-processthreads-l1-1-1.dll
+    api-ms-win-core-profile-l1-1-0.dll
+    api-ms-win-core-rtlsupport-l1-1-0.dll
+    api-ms-win-core-string-l1-1-0.dll
+    api-ms-win-core-synch-l1-1-0.dll
+    api-ms-win-core-synch-l1-2-0.dll
+    api-ms-win-core-sysinfo-l1-1-0.dll
+    api-ms-win-core-timezone-l1-1-0.dll
+    api-ms-win-core-util-l1-1-0.dll
+    api-ms-win-crt-conio-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-filesystem-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-process-l1-1-0.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-time-l1-1-0.dll
+    api-ms-win-crt-utility-l1-1-0.dll
+    ucrtbase.dll
+
+LXView-console.exe
+  original SHA256: ede247982faeeebcb0f8530846fbfcaee87093b0bf90b71ff9c0126bc4976421
+  candidate SHA256: b1da99a220f5269a70a91685c92ed10d75e147e9674979ce68dc0bae838bbdb0
+  original size: 11,242,081
+  candidate size: 10,405,314
+  removed: 40 UCRT/API-set DLLs; retained: 950 archive entries (stored payloads byte-identical)
+  PE checksum verified; original unsigned bootloader unchanged except PE checksum.
+  Removed names:
+    api-ms-win-core-console-l1-1-0.dll
+    api-ms-win-core-datetime-l1-1-0.dll
+    api-ms-win-core-debug-l1-1-0.dll
+    api-ms-win-core-errorhandling-l1-1-0.dll
+    api-ms-win-core-fibers-l1-1-0.dll
+    api-ms-win-core-file-l1-1-0.dll
+    api-ms-win-core-file-l1-2-0.dll
+    api-ms-win-core-file-l2-1-0.dll
+    api-ms-win-core-handle-l1-1-0.dll
+    api-ms-win-core-heap-l1-1-0.dll
+    api-ms-win-core-interlocked-l1-1-0.dll
+    api-ms-win-core-libraryloader-l1-1-0.dll
+    api-ms-win-core-localization-l1-2-0.dll
+    api-ms-win-core-memory-l1-1-0.dll
+    api-ms-win-core-namedpipe-l1-1-0.dll
+    api-ms-win-core-processenvironment-l1-1-0.dll
+    api-ms-win-core-processthreads-l1-1-0.dll
+    api-ms-win-core-processthreads-l1-1-1.dll
+    api-ms-win-core-profile-l1-1-0.dll
+    api-ms-win-core-rtlsupport-l1-1-0.dll
+    api-ms-win-core-string-l1-1-0.dll
+    api-ms-win-core-synch-l1-1-0.dll
+    api-ms-win-core-synch-l1-2-0.dll
+    api-ms-win-core-sysinfo-l1-1-0.dll
+    api-ms-win-core-timezone-l1-1-0.dll
+    api-ms-win-core-util-l1-1-0.dll
+    api-ms-win-crt-conio-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-filesystem-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-process-l1-1-0.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-time-l1-1-0.dll
+    api-ms-win-crt-utility-l1-1-0.dll
+    ucrtbase.dll
+
+Independent check using the official PyInstaller v6.22.3 CArchiveReader:
+for each EXE, 949 retained file/module entries unpack identically, one
+runtime option is unchanged, and exactly 40 DLL entries are absent.
+No code or library version was changed in the remaining entries. The
+update was made by reassembling the original unsigned EXE overlay; the
+original bootloader's only changed bytes are its PE checksum field.
+Both output PE checksums independently match the recomputed values.
+Sources describing CArchive format and PE post-processing:
+https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/PyInstaller/archive/writers.py
+https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/PyInstaller/archive/readers.py
+https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/PyInstaller/building/api.py
+
+Scope limitation: a release-level inventory and notice check, not a
+legal opinion, code-signature verification, vulnerability scan, or
+exhaustive audit of all individual upstream source-file notices.

@@ -1,0 +1,28 @@
+Microsoft Visual C++ runtime — VCRUNTIME140.dll, version 14.38.33126.1
+Copyright Microsoft Corporation. All rights reserved.
+
+The retained DLL is byte-identical to vcruntime140.dll in the official
+CPython 3.11.9 Windows x64 embeddable distribution. See the unmodified
+Python-LICENSE.txt, especially “Additional Conditions for this Windows
+binary build”, for the Microsoft Distributable Code conditions that
+apply to the Python Windows binary distribution. These terms apply in
+addition to the LXView freeware terms; the LXView license does not
+replace or extend any third-party license.
+
+The revised package targets Microsoft Windows 10 and 11 (x64) and uses
+Windows' own Universal CRT and API-set DLLs rather than distributing
+application-local copies. These system DLLs are no longer in either EXE.
+The Microsoft runtime DLL remains unmodified. Keep the notices and
+respect the applicable Microsoft distribution conditions, including
+those relating to copyright, trademarks, Windows-only distribution and
+lawful use. No Microsoft endorsement is implied.
+
+Official Python archive:
+https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip
+Microsoft deployment documentation:
+https://learn.microsoft.com/cpp/windows/universal-crt-deployment
+https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files
+
+This notice records the known origin and the applicable bundled
+conditions. It is not a new grant of rights or an independent legal
+opinion about redistribution.
