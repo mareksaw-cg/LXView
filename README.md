@@ -85,7 +85,7 @@ LXTSR
 LXTSR /STATUS
 ```
 
-If upgrading an older resident LXTSR, first save work, run `LXTSR /OFF`, perform a normal DOS reboot, and then install the new version. **/OFF disables mirroring but does not unload the TSR.**
+If upgrading an older resident LXTSR, first save work, run `LXTSR /OFF`, perform a normal DOS reboot, and then install the new version. **/OFF disables mirroring but does not unload the TSR.** If you want to use screen mirroring permanently, add lxtsr to autoexec.bat.
 
 **3. Start the viewer**
 
