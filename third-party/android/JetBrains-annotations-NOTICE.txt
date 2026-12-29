@@ -1,0 +1,21 @@
+IntelliJ IDEA Annotations / JetBrains Java Annotations 13.0
+org.jetbrains:annotations:13.0
+
+Copyright 2000-2009 JetBrains s.r.o.
+Copyright 2000-2012 JetBrains s.r.o.
+Copyright 2000-2013 JetBrains s.r.o.
+Copyright 2006 Sascha Weinreuter
+
+Licensed under Apache License, Version 2.0; see Apache-2.0.txt.
+Upstream project: https://github.com/JetBrains/java-annotations
+The original version 13.0 POM identifies the IntelliJ IDEA Annotations
+project and declares the Apache 2.0 license.
+
+The copyright statements above are documented in the published
+source-scan notices for annotations 13.0 in Cisco AppDynamics' open-source
+licensing information (section 1.3, pages 33-34):
+https://www.cisco.com/c/dam/en_us/about/doing_business/open_source/docs/AppDynamics_Cloud_Tag_Management_Service-22110-323-1728510773.pdf
+
+The inspected original runtime JAR did not contain a separate LICENSE
+or NOTICE document. This file is an attribution summary, not an upstream
+NOTICE file.

@@ -1,0 +1,32 @@
+usb-serial-for-android 3.9.0
+https://github.com/mik3y/usb-serial-for-android
+
+The library is distributed under the MIT license (see usb-serial-for-android-MIT.txt).
+The following copyright statements were collected from the actual 3.9.0 source archive:
+
+Copyright 2011-2013 Google Inc.
+Copyright 2013 mike wakerly <opensource@hoho.com>
+Copyright 2014 Andreas Butti
+Copyright 2020 kai morich <mail@kai-morich.de>
+
+The library also includes com.hoho.android.usbserial.util.HexDump,
+a modified version of the Android Open Source Project HexDump class.
+The source records a modification to use space-separated hexadecimal strings.
+This file is licensed under Apache License, Version 2.0 (see Apache-2.0.txt).
+The original header supplied in the source archive follows:
+
+/*
+ * Copyright (C) 2006 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */

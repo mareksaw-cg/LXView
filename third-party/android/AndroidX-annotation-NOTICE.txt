@@ -1,0 +1,13 @@
+AndroidX Annotation 1.9.1 and AndroidX Annotation JVM 1.9.1
+androidx.annotation:annotation:1.9.1
+androidx.annotation:annotation-jvm:1.9.1
+
+The Android Open Source Project
+Licensed under Apache License, Version 2.0.
+https://developer.android.com/jetpack/androidx/releases/annotation
+
+AndroidX-annotation-LICENSE.txt is the original license extracted from
+the annotation-jvm 1.9.1 JAR and verified byte-for-byte identical to
+the license embedded in the signed LXView Android 0.3.6 APK. Both POMs
+declare Apache 2.0. No additional separate notice file was identified
+in the packaged annotation-jvm JAR.

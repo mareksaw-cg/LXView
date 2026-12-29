@@ -1,0 +1,34 @@
+LXView Android 0.3.6 (Beta 1)
+Resolved releaseRuntimeClasspath
+Source: actual successful Gradle dependency report supplied by the release builder.
+
+com.github.mik3y:usb-serial-for-android:3.9.0 (MIT; includes Apache-2.0 HexDump code)
+  https://mvnrepository.com/artifact/com.github.mik3y/usb-serial-for-android/3.9.0
+  https://github.com/mik3y/usb-serial-for-android
+  License: usb-serial-for-android-MIT.txt; Apache-2.0.txt
+  Attribution: usb-serial-for-android-NOTICE.txt
+  androidx.annotation:annotation:1.9.1 (Apache-2.0)
+    https://mvnrepository.com/artifact/androidx.annotation/annotation/1.9.1
+    androidx.annotation:annotation-jvm:1.9.1 (Apache-2.0)
+      https://mvnrepository.com/artifact/androidx.annotation/annotation-jvm/1.9.1
+      License: AndroidX-annotation-LICENSE.txt; Apache-2.0.txt
+      Attribution: AndroidX-annotation-NOTICE.txt
+      org.jetbrains.kotlin:kotlin-stdlib:1.9.24 (Apache-2.0)
+        https://mvnrepository.com/artifact/org.jetbrains.kotlin/kotlin-stdlib/1.9.24
+        License: Apache-2.0.txt
+        Attribution: Kotlin-NOTICE.txt
+        org.jetbrains:annotations:13.0 (Apache-2.0)
+          https://mvnrepository.com/artifact/org.jetbrains/annotations/13.0
+          https://github.com/JetBrains/java-annotations
+          License: Apache-2.0.txt
+          Attribution: JetBrains-annotations-NOTICE.txt
+
+The version inventory is based on the actual Gradle report and the original
+dependency archives from the release builder. The five coordinates were all
+present in the supplied evidence; their archive hashes were checked.
+The USB serial source archive and original AndroidX JAR license were
+inspected. Kotlin and JetBrains annotations were checked against their
+actual runtime JARs and POMs; neither JAR contained separate license or
+NOTICE documents. The accompanying attribution files preserve known
+copyright statements and include full license texts. This inventory does
+not purport to be an exhaustive audit of every source file.

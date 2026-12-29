@@ -1,4 +1,11 @@
-Kotlin Standard Library
+Kotlin Standard Library 1.9.24
+org.jetbrains.kotlin:kotlin-stdlib:1.9.24
+
 Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
 Licensed under Apache License, Version 2.0; see Apache-2.0.txt.
 Upstream project: https://github.com/JetBrains/kotlin
+Version source: https://github.com/JetBrains/kotlin/tree/v1.9.24
+
+The Apache 2.0 license is declared in the actual 1.9.24 POM.
+This attribution is provided alongside the license. The inspected original
+runtime JAR did not contain a separate LICENSE or NOTICE document.
