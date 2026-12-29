@@ -35,12 +35,19 @@ The Windows ZIP includes a normal portable GUI executable and a console executab
 
 ## Quick start
 
-**1. Connect the hardware**
+**1. Requirements**
+
+You will need at least:
+a. HP 200LX DOS palmtop (however it may work on other DOS-based devices as well)
+b. A device like PC with either Windows or Linux or an Android device
+3. USB-to-RS232 adapter (FTDI adapter was tested).
 
 ```text
 HP 200LX (COM1) -- HP serial cable -- USB-to-RS232 adapter -- PC/Pi
                                                    \-- USB-C OTG -- Android
 ```
+
+It is recommended to additionally install LXPro (https://www.ledudu.com/HPLX/lxpro.zip) as it enables easy activation of COM1 port.
 
 Connect **one viewer at a time**. Use a genuine RS-232 adapter with the appropriate cable/handshake wiring, not a TTL/GPIO serial adapter. A USB–RS-232 adapter based on FTDI FT232 has been tested.
 
