@@ -22,6 +22,30 @@ Use RS-232 signal levels; **do not use a 3.3V or 5V TTL UART, or wire directly t
 
 Only one receiver may use the serial port at once. Close other terminal and file-transfer programs first.
 
+## Verify the downloaded archives
+
+The [Beta 1 release](https://github.com/mareksaw-cg/LXView/releases/tag/beta-1) includes `SHA256SUMS.txt` with SHA-256 hashes of the four **downloadable ZIP archives**, not of the individual files extracted from them. Verify the archive before extracting it. Download the checksum list from the same official release.
+
+For example, in PowerShell, from the download directory:
+
+```powershell
+Get-FileHash .\LXView-Android-v0.3.6-Beta1.zip -Algorithm SHA256
+```
+
+On Linux or Raspberry Pi OS:
+
+```bash
+sha256sum LXView-Android-v0.3.6-Beta1.zip
+```
+
+Compare the result with the matching filename in `SHA256SUMS.txt` (letter case in the hex digest does not matter). Substitute the filename of the Windows, Python or DOS ZIP when verifying that archive. If all four archives and the checksum list are in the same directory, Linux users can instead run:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+If a digest does not match, do not install or run the downloaded file; obtain a fresh copy from the official release. A checksum checks the bytes against the published value; it is not an independent digital signature or a guarantee of safety.
+
 ## HP 200LX
 
 1. Download and extract the DOS ZIP on your modern computer.
@@ -40,11 +64,13 @@ Only one receiver may use the serial port at once. Close other terminal and file
    Use the actual drive/directory chosen above. On this release status should report v0.5.4, TX392, compressed graphics and INT 1Ch (default).
 5. Start your viewer at 115200 baud. If no picture appears, click Sync or run `LXTSR /SYNC`.
 
+If native System Manager disables COM1, see [restoring COM1 with LXPro](TROUBLESHOOTING.md#system-manager-disables-com1-and-mirroring-freezes).
+
 Do not add LXTSR to AUTOEXEC.BAT until you've verified operation manually. If mirroring interferes with another program, `LXTSR /OFF` disables screen service and restores the former UART settings. Use `LXTSR /ON` to resume.
 
 ## Windows x64
 
-1. Extract the Windows Beta 1 ZIP. Keep its license and dependency notices.
+1. Verify the Windows Beta 1 ZIP against the release checksum list, then extract it. Keep its license and dependency notices.
 2. Connect the adapter. Ensure Windows recognizes it; use the adapter manufacturer's appropriate driver if needed. Device Manager > Ports (COM & LPT) normally identifies the assigned COM number.
 3. Double-click `LXView.exe`. No Python installation is required.
 4. Click **Connect**, select the port and **115200** baud. Turn on Color and Stretch if preferred.
@@ -65,7 +91,7 @@ LXView-console.exe --self-test
 
 The console executable also supports continuous performance output with `--profile`. The two versions use the same viewer; do not connect both to the same COM port.
 
-The build is not Windows Authenticode-signed. Windows may present an unknown-publisher/reputation warning. Verify the SHA-256 from the release before use; do not disable system security features. If in doubt, contact the author.
+The build is not Windows Authenticode-signed. Windows may present an unknown-publisher/reputation warning. Verify the Windows ZIP against the release checksum list before extraction; do not disable system security features. If in doubt, contact the author.
 
 ## Linux / Raspberry Pi OS
 
@@ -107,7 +133,7 @@ Or run `python3 lxview.py` and select the serial port with the Connect dialog. C
 
 ## Android
 
-1. Download the Android Beta 1 ZIP and extract `LXView-Android-v0.3.6-release.apk`.
+1. Download the Android Beta 1 ZIP, verify its SHA-256 as described above, and extract `LXView-Android-v0.3.6-release.apk`.
 2. Verify that it is the official APK from this project. The Android installer might ask to permit installation from the file manager used. Grant only the necessary permission and disable it again if you prefer.
 3. If the debug version of LXView is already installed, its different signing certificate may prevent an update. Save any settings you need, uninstall that debug app, and install the release APK. This resets its stored settings.
 4. Open LXView on the tablet. You can try the offline display tests in More options before connecting anything.
@@ -116,7 +142,13 @@ Or run `python3 lxview.py` and select the serial port with the Connect dialog. C
 
 Minimum Android 8.0 (API 26), with USB host support. This APK is not a Play Store download. Android developer verification is rolling out separately from APK signing; availability of installation for unregistered developers may change by device and region. See the [official developer verification information](https://developer.android.com/developer-verification/). The beta APK has a valid release signature; registration of the package is a separate matter.
 
-Keep the APK and verify its SHA-256 against the release. Future official Android versions will use the same signing certificate.
+Keep the APK if you want to reinstall it later. The published `SHA256SUMS.txt` covers the ZIP archive, not the extracted APK. For a separate verification of the **extracted, signed Beta 1 APK**, its SHA-256 is:
+
+```text
+aa8173244b5b1d6ee43fb1975ee23be008125cc350225d3ab77189b72ba65e44
+```
+
+Future official Android versions will use the same signing certificate.
 
 ## Stop mirroring
 
