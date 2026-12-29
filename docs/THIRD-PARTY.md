@@ -4,9 +4,21 @@ The LXView freeware terms apply to the author's own work only. Third-party compo
 
 ## Android
 
-- **[usb-serial-for-android 3.9.0](https://github.com/mik3y/usb-serial-for-android)** — MIT; copyright Google Inc. and Mike Wakerly. [MIT license](../third-party/android/usb-serial-for-android-MIT.txt).
-- **AndroidX annotation** — [Apache 2.0 license extracted from the signed APK](../third-party/android/AndroidX-annotation-LICENSE.txt); Android Open Source Project.
-- **Kotlin standard library resources/runtime** — Apache 2.0; JetBrains and Kotlin contributors. [Notice](../third-party/android/Kotlin-NOTICE.txt), [Apache license](../third-party/android/Apache-2.0.txt). The APK contains Kotlin library metadata/resources. The exact resolved AndroidX and Kotlin dependency versions are still being checked against the release Gradle dependency report.
+The exact release runtime dependency versions were confirmed by the author’s
+Gradle `releaseRuntimeClasspath` report for LXView Android 0.3.6. See the
+[resolved dependency inventory](../third-party/android/DEPENDENCIES.txt).
+
+- **[usb-serial-for-android 3.9.0](https://github.com/mik3y/usb-serial-for-android)** — MIT; copyright Google Inc., Mike Wakerly and additional contributors. [MIT license](../third-party/android/usb-serial-for-android-MIT.txt), [source copyright notices](../third-party/android/usb-serial-for-android-NOTICE.txt). The included Android Open Source Project HexDump class is separately licensed under [Apache 2.0](../third-party/android/Apache-2.0.txt).
+- **[AndroidX Annotation 1.9.1](https://developer.android.com/jetpack/androidx/releases/annotation)**, including **annotation-jvm 1.9.1** — Apache 2.0; Android Open Source Project. [Original license](../third-party/android/AndroidX-annotation-LICENSE.txt), [attribution](../third-party/android/AndroidX-annotation-NOTICE.txt). The license is identical in the dependency JAR and the signed APK.
+- **[Kotlin standard library 1.9.24](https://kotlinlang.org/)** — Apache 2.0; JetBrains and Kotlin contributors. [Attribution](../third-party/android/Kotlin-NOTICE.txt), [Apache license](../third-party/android/Apache-2.0.txt). The APK contains Kotlin library metadata/resources.
+- **[JetBrains Java Annotations 13.0](https://github.com/JetBrains/java-annotations)** — Apache 2.0; JetBrains and contributors. [Attribution](../third-party/android/JetBrains-annotations-NOTICE.txt), [Apache license](../third-party/android/Apache-2.0.txt).
+
+The versions and license identifiers have been checked using the actual release
+dependency report, binary archives and POMs. The USB serial source archive
+was also inspected for additional copyright notices. The collected licenses
+and attributions are included in the updated Android release ZIP. This
+review is based on the supplied artifacts, not an exhaustive audit of every
+upstream source file.
 
 ## Windows
 
@@ -22,4 +34,4 @@ The standalone executables bundle CPython 3.11.9, Tcl 8.6.12 and Tk 8.6.12, pySe
 
 Python, Tkinter and pySerial are installed separately using the operating system package manager. Their own distribution licenses are not replaced by the LXView license. [pySerial license](../third-party/python/pyserial-BSD-3-Clause.txt). The Python ZIP does not vendor these dependencies.
 
-The release ZIPs include project terms and collected third-party notices alongside the binaries/runtime files. The dependency-notice inventory is under review for this beta; it is not a claim that every distribution obligation has been independently verified. LXView does not distribute LXPro or the other DOS applications shown in its screenshots. The optional LXPro utility is separately available from its own distribution.
+The release ZIPs include project terms and collected third-party notices alongside the binaries/runtime files. The Windows dependency-notice inventory remains under review for this beta; it is not a claim that every distribution obligation has been independently verified. LXView does not distribute LXPro or the other DOS applications shown in its screenshots. The optional LXPro utility is separately available from its own distribution.
