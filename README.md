@@ -77,7 +77,7 @@ LXTSR
 LXTSR /STATUS
 ```
 
-If upgrading an older resident LXTSR, first save work, run `LXTSR /OFF`, perform a normal DOS reboot, and then install the new version. **/OFF disables mirroring but does not unload the TSR.** If you want to use screen mirroring permanently, add lxtsr to autoexec.bat.
+If upgrading an older resident LXTSR, first save work, run `LXTSR /OFF`, perform a normal DOS reboot, and then install the new version. **/OFF disables mirroring but does not unload the TSR.** If you want to use screen mirroring permanently, add lxtsr to autoexec.bat. Applications (like Psion Chess) that use INT 1Ch will force the screen mirroring to stop. In such a case switch to IRQ0 mode by issuing LXTSR /IRQ0. The safest way is to write a short batch file that will enable IRQ0 mode (LXTSR /IRQ0), run the application and then switch back to INT1C (LXTSR /INT1C). 
 
 **3. Start the viewer**
 
