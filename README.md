@@ -7,7 +7,7 @@ LXView combines a small DOS resident screen transmitter with desktop and Android
 [Download Beta 1](https://github.com/mareksaw-cg/LXView/releases/tag/beta-1) · [Getting started](docs/INSTALLATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [What's new](CHANGELOG.md)
 
 > [!WARNING]
-> **LXView is experimental beta software. Use it at your own risk.** The DOS utilities access hardware directly and run code in a timer interrupt handler. Save your work and back up important data before installing or using LXView. Read the [disclaimer](#disclaimer) before proceeding.
+> **LXView is experimental beta software. Nothing unusual happened during testing, but use it at your own risk.** The DOS utilities access hardware directly and run code in a timer interrupt handler. Save your work and back up important data before installing or using LXView. Read the [disclaimer](#disclaimer) before proceeding.
 
 <p align="center">
   <img src="images/lxview-hardware-setup.jpeg" alt="Real HP 200LX and Android tablet displaying the same DOS screen" width="520">
